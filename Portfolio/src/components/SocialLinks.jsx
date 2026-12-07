@@ -16,24 +16,34 @@ export function LinkedInIcon({ className = 'h-5 w-5' }) {
   );
 }
 
-export default function SocialLinks({ className = '', iconClassName = 'h-5 w-5' }) {
+export function FacebookIcon({ className = 'h-5 w-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+      <path d="M22 12.07C22 6.5 17.52 2 12 2S2 6.5 2 12.07C2 17.1 5.66 21.24 10.44 22v-7.03H7.9v-2.9h2.54V9.84c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22C18.34 21.24 22 17.1 22 12.07z" />
+    </svg>
+  );
+}
+
+export default function SocialLinks({ className = '', iconClassName = 'h-5 w-5', labeled = false }) {
   const links = [
     { label: 'GitHub', href: profile.github, Icon: GitHubIcon },
     { label: 'LinkedIn', href: profile.linkedin, Icon: LinkedInIcon },
+    { label: 'Facebook', href: profile.facebook, Icon: FacebookIcon },
   ];
 
   return (
-    <div className={`flex items-center gap-3 ${className}`}>
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
       {links.map(({ label, href, Icon }) => (
         <a
           key={label}
           href={href}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           aria-label={label}
-          className="inline-flex items-center justify-center text-stone-400 hover:text-vintage-amber transition-colors duration-300"
+          className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-stone-400 transition-colors duration-300 hover:text-vintage-amber"
         >
           <Icon className={iconClassName} />
+          {labeled && <span>{label}</span>}
         </a>
       ))}
     </div>

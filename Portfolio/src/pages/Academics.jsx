@@ -12,7 +12,7 @@ export default function Academics() {
       />
       <header className="max-w-3xl mb-16">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber/80 mb-4">
-          $ cat academics.log
+          Academics
         </p>
         <h1 className="font-display text-4xl md:text-5xl text-vintage-cream tracking-tight mb-6">
           Academics
@@ -70,7 +70,7 @@ export default function Academics() {
         <a
           href={profile.github}
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="px-6 py-3 border border-stone-700 text-vintage-cream font-medium rounded-lg hover:border-stone-500 transition-colors"
         >
           GitHub profile

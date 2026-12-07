@@ -5,7 +5,7 @@ const SITE_URL = typeof window !== 'undefined' ? window.location.origin : '';
 
 export default function Seo({
   title,
-  description = `${profile.name} — CSE student and full-stack developer building software with classic precision.`,
+  description = `${profile.name} builds modern websites, responsive web applications, business websites, and AI-powered digital solutions.`,
   path = '/',
   image = '/og.jpg',
 }) {
@@ -36,6 +36,14 @@ export default function Seo({
     setMeta('meta[name="twitter:title"]', 'content', fullTitle);
     setMeta('meta[name="twitter:description"]', 'content', description);
     setMeta('meta[name="twitter:image"]', 'content', `${SITE_URL}${image}`);
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonical);
+    }
+    canonical.setAttribute('href', `${SITE_URL}${path}`);
   }, [fullTitle, description, path, image]);
 
   return null;

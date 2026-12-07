@@ -15,7 +15,7 @@ export default function App() {
       <ScrollToTop />
       <div className="min-h-screen flex flex-col bg-page">
         <Navbar />
-        <div className="flex-1">
+        <div id="main" tabIndex={-1} className="flex-1 outline-none">
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />

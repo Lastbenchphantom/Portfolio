@@ -13,12 +13,22 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     @apply bg-vintage-dark text-vintage-cream font-sans antialiased;
+    overflow-x: clip;
   }
 
   ::selection {
     background: color-mix(in oklab, var(--color-vintage-amber) 35%, transparent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vintage-amber);
+    outline-offset: 3px;
   }
 }
 
@@ -86,13 +96,18 @@
   }
 }
 
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-10px);
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
 

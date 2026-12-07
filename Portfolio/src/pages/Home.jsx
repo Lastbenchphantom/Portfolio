@@ -1,161 +1,137 @@
 import { Link } from 'react-router-dom';
 import profilePic from '../assets/profile.jpg';
-import { profile } from '../data/content';
+import { profile, projects } from '../data/content';
 import SocialLinks from '../components/SocialLinks';
+import ProjectCard from '../components/ProjectCard';
+import Skills from '../components/Skills';
 import Seo from '../components/Seo';
 
 export default function Home() {
-  return (
-    <div className="relative min-h-[calc(100vh-4rem)] overflow-hidden page-enter">
-      <Seo path="/" />
+  const featured = projects.filter((project) => project.featured);
 
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.035]"
-        style={{
-          backgroundImage:
-            'url("data:image/svg+xml,%3Csvg viewBox=%270 0 200 200%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27n%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%270.85%27 numOctaves=%274%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23n)%27/%3E%3C/svg%3E")',
-        }}
-        aria-hidden
+  return (
+    <main className="page-enter">
+      <Seo
+        path="/"
+        description="MD Zakaria builds modern websites, responsive web applications, business websites, and AI-powered digital solutions."
       />
 
-      <div className="relative py-14 md:py-20 px-6 max-w-6xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          <div className="lg:col-span-7 order-2 lg:order-1">
-            <p className="font-mono text-xs uppercase tracking-[0.22em] text-vintage-amber/90 mb-5 opacity-0 animate-[heroIn_0.7s_cubic-bezier(0.16,1,0.3,1)_0.05s_forwards]">
-              CSE · IIUC · Chittagong
-            </p>
-
-            <h1 className="font-display text-5xl sm:text-6xl md:text-7xl tracking-tight text-vintage-cream mb-5 opacity-0 animate-[heroIn_0.8s_cubic-bezier(0.16,1,0.3,1)_0.15s_forwards]">
-              {profile.name.split(' ')[0]}
-              <span className="text-vintage-amber">.</span>
-              <br />
-              <span className="text-stone-300">{profile.name.split(' ').slice(1).join(' ')}</span>
-            </h1>
-
-            <p className="text-xl md:text-2xl font-display font-light text-stone-300 mb-5 leading-snug max-w-xl opacity-0 animate-[heroIn_0.8s_cubic-bezier(0.16,1,0.3,1)_0.28s_forwards]">
-              Building software with a touch of{' '}
-              <span className="text-vintage-amber not-italic font-medium">classic precision</span>.
-            </p>
-
-            <p className="text-stone-400 text-base md:text-lg mb-4 leading-relaxed max-w-lg opacity-0 animate-[heroIn_0.8s_cubic-bezier(0.16,1,0.3,1)_0.4s_forwards]">
-              Full-stack developer crafting robust applications — from interfaces people enjoy using
-              to PostgreSQL architectures that hold under pressure.
-            </p>
-
-            <p className="text-sm text-stone-500 mb-8 max-w-lg opacity-0 animate-[heroIn_0.8s_cubic-bezier(0.16,1,0.3,1)_0.46s_forwards]">
-              <span className="font-mono text-[10px] uppercase tracking-widest text-vintage-amber/80 mr-2">
-                Now
-              </span>
-              {profile.now}
-            </p>
-
-            <div className="flex flex-wrap items-center gap-4 mb-8 opacity-0 animate-[heroIn_0.8s_cubic-bezier(0.16,1,0.3,1)_0.52s_forwards]">
-              <Link
-                to="/projects"
-                className="px-6 py-3 bg-vintage-amber text-stone-950 font-medium rounded-lg hover:bg-amber-400 hover:scale-[1.02] active:scale-[0.98] transition-all duration-300"
-              >
-                Explore Projects
-              </Link>
-              <Link
-                to="/contact"
-                className="px-6 py-3 border border-stone-700 text-vintage-cream font-medium rounded-lg hover:border-vintage-amber/50 hover:text-vintage-amber transition-all duration-300"
-              >
-                Contact
-              </Link>
-            </div>
-
-            <div className="flex items-center gap-5 opacity-0 animate-[heroIn_0.8s_cubic-bezier(0.16,1,0.3,1)_0.64s_forwards]">
-              <span className="text-xs font-mono uppercase tracking-widest text-zinc-600">
-                Find me
-              </span>
-              <SocialLinks iconClassName="h-[1.35rem] w-[1.35rem]" />
-            </div>
+      <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber">
+            {profile.name}
+          </p>
+          <p className="mb-5 max-w-xl text-sm leading-relaxed text-stone-400 md:text-base">
+            {profile.title}
+          </p>
+          <h1 className="mb-6 max-w-xl text-balance font-display text-4xl tracking-tight text-vintage-cream sm:text-5xl lg:text-[3.4rem] lg:leading-[1.08]">
+            {profile.headline}
+          </h1>
+          <p className="mb-8 max-w-xl text-pretty text-base leading-relaxed text-stone-400 md:text-lg">
+            {profile.intro}
+          </p>
+          <div className="mb-8 flex flex-wrap items-center gap-3">
+            <Link
+              to="/projects"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-vintage-amber px-5 py-3 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-400"
+            >
+              View Projects
+            </Link>
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-stone-700 px-5 py-3 text-sm font-medium text-vintage-cream transition-colors hover:border-vintage-amber/50 hover:text-vintage-amber"
+            >
+              Contact Me
+            </Link>
           </div>
-
-          <div className="lg:col-span-5 order-1 lg:order-2 flex justify-center lg:justify-end opacity-0 animate-[heroIn_0.9s_cubic-bezier(0.16,1,0.3,1)_0.2s_forwards]">
-            <div className="relative group w-full max-w-sm">
-              <div className="absolute -inset-6 rounded-full bg-vintage-amber/10 blur-3xl opacity-60 group-hover:opacity-90 transition duration-700" />
-              <div className="absolute -left-3 top-8 h-24 w-px bg-gradient-to-b from-transparent via-vintage-amber/50 to-transparent" />
-              <div className="absolute -right-2 bottom-16 h-16 w-px bg-gradient-to-b from-transparent via-stone-500/40 to-transparent" />
-
-              <div className="relative animate-[float_7s_ease-in-out_infinite]">
-                <div className="relative overflow-hidden rounded-2xl border border-stone-800/80 bg-vintage-card shadow-[0_30px_80px_-40px_rgba(0,0,0,0.9)]">
-                  <img
-                    src={profilePic}
-                    alt={profile.name}
-                    width={900}
-                    height={675}
-                    className="object-cover w-full h-[360px] sm:h-[420px] filter saturate-[0.88] contrast-[1.06] group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-vintage-dark/70 via-transparent to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
-                    <div>
-                      <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-vintage-amber/90 mb-1">
-                        Available for
-                      </p>
-                      <p className="text-sm text-vintage-cream">Internships &amp; collabs</p>
-                    </div>
-                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_10px_rgba(52,211,153,0.7)]" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+          <SocialLinks labeled />
         </div>
 
-        <section
-          className="relative mt-20 md:mt-28 max-w-3xl mx-auto opacity-0 animate-[heroIn_0.9s_cubic-bezier(0.16,1,0.3,1)_0.85s_forwards]"
-          aria-label="Philosophy"
-        >
-          <div className="philosophy-glow absolute -inset-8 rounded-[2rem] pointer-events-none" aria-hidden />
-
-          <div className="relative border border-stone-800/90 bg-vintage-card/40 backdrop-blur-sm px-6 py-8 md:px-10 md:py-10">
-            <div className="flex items-center gap-2 mb-7 select-none">
-              <span className="h-2 w-2 rounded-full bg-stone-700" />
-              <span className="h-2 w-2 rounded-full bg-stone-700" />
-              <span className="h-2 w-2 rounded-full bg-vintage-amber/70" />
-              <p className="ml-3 text-[11px] font-mono uppercase tracking-[0.22em] text-zinc-500">
-                $ cat <span className="text-vintage-amber/90">philosophy.md</span>
-                <span className="philosophy-caret ml-1 inline-block w-[0.55ch] bg-vintage-amber/80 align-[-1px]" />
-              </p>
-            </div>
-
-            <blockquote className="relative text-left md:text-center">
-              <span
-                className="pointer-events-none absolute -top-3 left-0 md:left-1/2 md:-translate-x-[9rem] font-display text-5xl text-vintage-amber/15 leading-none select-none"
-                aria-hidden
-              >
-                “
+        <div className="lg:col-span-5">
+          <figure className="mx-auto w-full max-w-md overflow-hidden rounded-2xl border border-vintage-border bg-vintage-card shadow-[0_24px_60px_-36px_rgba(0,0,0,0.85)]">
+            <img
+              src={profilePic}
+              alt={profile.name}
+              width={900}
+              height={675}
+              fetchPriority="high"
+              decoding="async"
+              className="aspect-[4/3] w-full object-cover object-[center_20%]"
+            />
+            <figcaption className="flex items-center justify-between gap-4 border-t border-vintage-border px-4 py-3">
+              <span className="text-sm text-vintage-cream">{profile.name}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-stone-500">
+                {profile.location}
               </span>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
 
-              <p className="text-lg md:text-2xl font-display font-light italic leading-[1.75] text-zinc-500">
-                <span className="philosophy-line philosophy-line--1">
-                  Life is a{' '}
-                  <em className="philosophy-term philosophy-term--accent">monolithic data structure</em>
-                </span>{' '}
-                <span className="philosophy-line philosophy-line--2">
-                  trapped in a{' '}
-                  <em className="philosophy-term">cyclic dependency</em>,
-                </span>
-                <br className="hidden md:block" />
-                <span className="philosophy-line philosophy-line--3">
-                  executing within an{' '}
-                  <em className="philosophy-term">asynchronous event loop</em>,
-                </span>
-                <br className="hidden md:block" />
-                <span className="philosophy-line philosophy-line--4">
-                  with the runtime complexity of an{' '}
-                  <em className="philosophy-term philosophy-term--final">NP-hard problem</em>.
-                </span>
-              </p>
-            </blockquote>
-
-            <div className="mt-8 flex items-center justify-center gap-3">
-              <span className="philosophy-rule h-px w-0 bg-gradient-to-r from-transparent via-vintage-amber to-transparent" />
-            </div>
+      <section className="mx-auto max-w-6xl px-6 pb-16" aria-labelledby="home-work-heading">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber/80">
+              Selected work
+            </p>
+            <h2 id="home-work-heading" className="font-display text-3xl text-vintage-cream md:text-4xl">
+              Featured projects
+            </h2>
           </div>
-        </section>
+          <Link to="/projects" className="text-sm text-stone-400 transition-colors hover:text-vintage-amber">
+            View all projects
+          </Link>
+        </div>
+        <div className="flex flex-col gap-5">
+          {featured.map((project, index) => (
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              layout={index === 0 ? 'feature' : 'row'}
+              priority={index === 0}
+              index={index}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 px-6 pb-16 lg:grid-cols-12">
+        <div className="lg:col-span-5">
+          <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber/80">About</p>
+          <h2 className="mb-4 font-display text-3xl text-vintage-cream">A practical approach to digital products</h2>
+          <Link to="/about" className="text-sm text-vintage-amber transition-colors hover:text-amber-300">
+            More about me
+          </Link>
+        </div>
+        <div className="lg:col-span-7">
+          <p className="text-pretty text-base leading-relaxed text-stone-400 md:text-lg">{profile.bio}</p>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-6xl px-6 pb-16">
+        <Skills />
       </div>
-    </div>
+
+      <section className="mx-auto max-w-6xl px-6 pb-16" aria-labelledby="home-contact-heading">
+        <div className="rounded-2xl border border-vintage-border bg-vintage-card/40 px-6 py-10 md:px-10">
+          <h2 id="home-contact-heading" className="mb-3 font-display text-3xl text-vintage-cream md:text-4xl">
+            Have a project in mind?
+          </h2>
+          <p className="mb-6 max-w-2xl text-stone-400">
+            I work with people who need a website, a web application, or an AI-powered digital solution.
+            Send a note and we can talk through the work.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link
+              to="/contact"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg bg-vintage-amber px-5 py-3 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-400"
+            >
+              Contact Me
+            </Link>
+            <SocialLinks />
+          </div>
+        </div>
+      </section>
+    </main>
   );
 }
