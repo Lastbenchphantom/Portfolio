@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { profile } from '../data/content';
 
-const SITE_URL = typeof window !== 'undefined' ? window.location.origin : '';
+const SITE_URL = profile.site;
 
 export default function Seo({
   title,
