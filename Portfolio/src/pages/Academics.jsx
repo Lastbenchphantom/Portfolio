@@ -4,78 +4,55 @@ import Seo from '../components/Seo';
 
 export default function Academics() {
   return (
-    <main className="min-h-screen py-12 px-6 max-w-6xl mx-auto page-enter">
-      <Seo
-        title="Academics"
-        description={academics.summary}
-        path="/academics"
-      />
-      <header className="max-w-3xl mb-16">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber/80 mb-4">
-          Academics
-        </p>
-        <h1 className="font-display text-4xl md:text-5xl text-vintage-cream tracking-tight mb-6">
-          Academics
-        </h1>
-        <p className="text-lg text-stone-400 leading-relaxed">{academics.summary}</p>
+    <main className="container-page py-12 md:py-20">
+      <Seo title="Academics" description={academics.summary} path="/academics" />
+
+      <header className="mb-14 max-w-2xl">
+        <h1 className="mb-4 text-h1">Academics</h1>
+        <p className="text-lead text-ink-2">{academics.summary}</p>
       </header>
 
-      <section className="mb-20 pb-10 border-b border-vintage-border">
-        <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 mb-3">
-          {academics.status}
+      <section className="mb-16 border-t-2 border-ink pt-6" aria-labelledby="degree-heading">
+        <h2 id="degree-heading" className="text-h2">{academics.degree}</h2>
+        <p className="mt-2 text-lead">{academics.institution}</p>
+        <p className="mt-1 text-ink-2">
+          {academics.status}. {profile.location}.
         </p>
-        <h2 className="font-display text-2xl md:text-3xl text-vintage-cream mb-2">
-          {academics.degree}
-        </h2>
-        <p className="text-vintage-amber">{academics.institution}</p>
-        <p className="text-stone-500 mt-2">{profile.location}</p>
       </section>
 
-      <section className="mb-20">
-        <h2 className="font-display text-2xl text-vintage-cream mb-8">Core focus</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+      <section className="mb-16" aria-labelledby="focus-heading">
+        <h2 id="focus-heading" className="mb-8 text-h2">Core subjects</h2>
+        <div className="grid grid-cols-1 gap-x-12 gap-y-8 md:grid-cols-2">
           {academics.coursework.map((course) => (
             <article key={course.title}>
-              <h3 className="text-vintage-cream text-lg mb-2">{course.title}</h3>
-              <p className="text-stone-400 leading-relaxed">{course.detail}</p>
+              <h3 className="mb-2 text-h3">{course.title}</h3>
+              <p className="text-ink-2">{course.detail}</p>
             </article>
           ))}
         </div>
       </section>
 
-      <section className="mb-20">
-        <h2 className="font-display text-2xl text-vintage-cream mb-8">Trajectory</h2>
-        <ol className="space-y-8">
+      <section className="mb-16" aria-labelledby="beyond-heading">
+        <h2 id="beyond-heading" className="mb-8 text-h2">Beyond the classroom</h2>
+        <dl className="border-t border-line">
           {academics.milestones.map((item) => (
-            <li key={item.title} className="grid grid-cols-[4.5rem_1fr] gap-4 md:gap-8">
-              <span className="font-mono text-xs uppercase tracking-widest text-vintage-amber pt-1">
-                {item.label}
-              </span>
-              <div>
-                <h3 className="text-vintage-cream text-lg mb-1">{item.title}</h3>
-                <p className="text-stone-400 leading-relaxed">{item.detail}</p>
-              </div>
-            </li>
+            <div key={item.title} className="grid grid-cols-1 gap-1 border-b border-line py-5 sm:grid-cols-[8rem_1fr] sm:gap-8">
+              <dt className="font-medium text-ink-3">{item.label}</dt>
+              <dd>
+                <p className="font-semibold">{item.title}</p>
+                <p className="mt-1 text-ink-2">{item.detail}</p>
+              </dd>
+            </div>
           ))}
-        </ol>
+        </dl>
       </section>
 
-      <section className="border-t border-vintage-border pt-10 flex flex-wrap gap-4">
-        <Link
-          to="/projects"
-          className="px-6 py-3 bg-vintage-amber text-stone-950 font-medium rounded-lg hover:bg-amber-400 transition-colors"
-        >
-          Browse projects
-        </Link>
-        <a
-          href={profile.github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-6 py-3 border border-stone-700 text-vintage-cream font-medium rounded-lg hover:border-stone-500 transition-colors"
-        >
+      <div className="flex flex-wrap gap-3">
+        <Link to="/projects" className="btn btn-primary">See my work</Link>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
           GitHub profile
         </a>
-      </section>
+      </div>
     </main>
   );
 }
