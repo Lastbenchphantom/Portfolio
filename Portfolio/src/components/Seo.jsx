@@ -5,7 +5,7 @@ const SITE_URL = profile.site;
 
 export default function Seo({
   title,
-  description = `${profile.name} builds modern websites, responsive web applications, business websites, and AI-powered digital solutions.`,
+  description = `${profile.name} builds responsive websites and full-stack web applications with React, Node.js, and PostgreSQL.`,
   path = '/',
   image = '/og.jpg',
 }) {

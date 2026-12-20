@@ -11,7 +11,7 @@ export default function Footer() {
         <div>
           <p className="text-sm text-stone-300">{profile.name}</p>
           <p className="mt-1 text-sm text-stone-500">
-            © {year}. Frontend, full-stack, and AI-powered digital work.
+            © {year}. Frontend and full-stack web development.
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-x-6 gap-y-3">

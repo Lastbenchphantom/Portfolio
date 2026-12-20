@@ -13,7 +13,7 @@ export default function Home() {
     <main className="page-enter">
       <Seo
         path="/"
-        description="MD Zakaria builds modern websites, responsive web applications, business websites, and AI-powered digital solutions."
+        description="MD Zakaria builds responsive websites and full-stack web applications with React, Node.js, and PostgreSQL."
       />
 
       <section className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-6 py-14 md:py-20 lg:grid-cols-12 lg:gap-16">
@@ -118,7 +118,7 @@ export default function Home() {
             Have a project in mind?
           </h2>
           <p className="mb-6 max-w-2xl text-stone-400">
-            I work with people who need a website, a web application, or an AI-powered digital solution.
+            I work with people who need a website or a web application.
             Send a note and we can talk through the work.
           </p>
           <div className="flex flex-wrap items-center gap-4">
