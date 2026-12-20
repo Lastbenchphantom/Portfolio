@@ -189,9 +189,9 @@ export const projects = [
     slug: 'portfolio',
     title: 'Portfolio',
     blurb:
-      'This site — a React and Vite portfolio with route-based project pages, a dark visual system, and a contact flow.',
+      'This site: a React and Vite portfolio with route-based project pages, an accessible light design, and an email-first contact flow.',
     overview:
-      'This portfolio is a React and Vite site with a dark visual system, amber accents, and route-based project pages. It presents selected work, an about page, academics, and a contact form that opens the visitor’s email client.',
+      'This portfolio is a React and Vite site with a light, high-contrast design and a teal accent. It presents selected work, an about page, academics, and a contact page that leads with a direct email address and a form that opens the visitor’s email client.',
     category: 'Frontend Development',
     categories: ['Frontend Development'],
     stack: ['React', 'Vite', 'Tailwind CSS'],
