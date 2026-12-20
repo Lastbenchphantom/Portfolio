@@ -1,8 +1,8 @@
 export const profile = {
   name: 'MD Zakaria',
   handle: 'Lastbenchphantom',
-  role: 'Frontend Developer',
-  title: 'Frontend Developer | Full-Stack Developer | AI & Automation Enthusiast',
+  role: 'Full-Stack Developer',
+  title: 'Full-Stack Developer | React, Node.js, PostgreSQL',
   university: 'International Islamic University Chittagong (IIUC)',
   location: 'Chittagong, Bangladesh',
   email: 'zakariazak13913@gmail.com',
@@ -13,36 +13,32 @@ export const profile = {
   site: 'https://zakariawebdev.vercel.app',
   headline: 'Building Modern Web Experiences & Digital Solutions.',
   intro:
-    "I'm MD Zakaria, a developer focused on building responsive websites, modern web applications, and AI-powered digital solutions that turn ideas into functional products.",
-  bio: "I'm MD Zakaria, a developer focused on creating modern, responsive, and functional digital experiences. My work spans frontend development, full-stack web applications, business websites, and AI-powered solutions. I enjoy transforming ideas into practical digital products with modern technologies, with attention to clean interfaces, responsive layouts, maintainable code, and meaningful functionality. Beyond traditional web development, I'm interested in AI integrations, context-aware AI solutions, and workflow automation.",
+    "I'm MD Zakaria, a full-stack developer building responsive websites and web applications with React, Node.js, and PostgreSQL, from the interface to the database.",
+  bio: "I'm MD Zakaria, a full-stack developer based in Chittagong. I build responsive websites and web applications, and the backends behind them: APIs, databases, and admin tools. Recent work includes a stock-management system for my father's pharmacy and a Supabase-backed website for a real estate company. I care about clean interfaces, responsive layouts, and code that is easy to maintain.",
   focus: [
     'Responsive websites and modern web applications',
     'Business websites with clear, usable interfaces',
-    'Full-stack web applications',
-    'AI integrations, context-aware solutions, and workflow automation',
+    'Full-stack web applications with Node.js, PostgreSQL, and Supabase',
+    'Admin tools and databases behind real businesses',
   ],
 };
 
 export const skills = [
   {
     group: 'Frontend Development',
-    items: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite', 'Next.js'],
+    items: ['React', 'JavaScript', 'HTML5', 'CSS3', 'Tailwind CSS', 'Vite'],
   },
   {
     group: 'Backend & Database',
-    items: ['Node.js', 'REST APIs', 'PostgreSQL', 'Supabase'],
-  },
-  {
-    group: 'Mobile Development',
-    items: ['Flutter'],
-  },
-  {
-    group: 'AI & Automation',
-    items: ['AI Integrations', 'Context-Based AI', 'n8n'],
+    items: ['Node.js', 'Express', 'REST APIs', 'PostgreSQL', 'Prisma', 'Supabase'],
   },
   {
     group: 'Tools & Deployment',
-    items: ['Git', 'GitHub', 'Vercel', 'Netlify', 'Linux'],
+    items: ['Git', 'GitHub', 'Vercel'],
+  },
+  {
+    group: 'Problem Solving',
+    items: ['C++', 'Data Structures & Algorithms'],
   },
 ];
 
@@ -53,47 +49,53 @@ export const projectFilters = [
   'Educational Websites',
   'Healthcare',
   'Full-Stack Development',
-  'AI & Automation',
-  'Mobile Applications',
 ];
 
 export const projects = [
   {
     slug: 'urban-american-development',
     title: 'Urban American Development',
-    blurb:
-      'A real estate and business website for Urban American Development, presenting the company and its work.',
-    overview:
-      'Urban American Development is a real estate and business website. The live site introduces the company and gives visitors a professional way to explore the business online.',
-    category: 'Real Estate / Business Website',
-    categories: ['Business Websites'],
-    stack: [],
-    repo: null,
+    blurb: 'A real estate company website built with React and Supabase, with project pages, news, careers, and a staff admin page.',
+    overview: 'Urban American Development is a real estate website I built as an unpaid project. The React frontend has 18 pages, including projects, an apartment finder, news, careers, landowner partnership, and contact. The repository also holds a Supabase backend: a Postgres schema with row-level security, a rate-limited edge function for public form submissions, and an admin page.',
+    category: 'Real Estate / Full-Stack Web App',
+    categories: ['Business Websites', 'Full-Stack Development'],
+    stack: ['React', 'Vite', 'Tailwind CSS', 'Supabase', 'PostgreSQL'],
+    repo: 'https://github.com/Lastbenchphantom/urban_american_development',
     live: 'https://urban-american-development.vercel.app/',
-    year: null,
-    role: null,
+    year: '2026',
+    role: 'Solo developer (unpaid)',
     featured: true,
     image: '/projects/urban.jpg',
     imageAlt:
       'Homepage of Urban American Development, a real estate website with the headline Building Safe, Contemporary Homes.',
+    features: [
+      '18 pages: projects, apartment finder, news, careers, landowner partnership, contact',
+      'Postgres schema with row-level security, managed through Supabase migrations',
+      'Rate-limited edge function for public form submissions',
+      'Staff roles and an admin page',
+    ],
   },
   {
     slug: 'apollo-pharmacy',
     title: 'Apollo Pharmacy',
-    blurb: 'A pharmacy website presenting Apollo Pharmacy through a public healthcare web experience.',
-    overview:
-      'Apollo Pharmacy is a healthcare website for a pharmacy. The live site presents the pharmacy to visitors as a public web project.',
-    category: 'Healthcare / Pharmacy Website',
-    categories: ['Healthcare'],
-    stack: [],
-    repo: null,
+    blurb: 'A pharmacy website and stock-management system I built for my father\'s pharmacy, with a React frontend and an Express, Prisma, and PostgreSQL backend.',
+    overview: 'Apollo Pharmacy is a full-stack web app I built for my father\'s pharmacy. Visitors get a public pharmacy site and medicine catalogue. Staff get an admin side for managing stock: medicines, batches and expiry dates, manual adjustments, and importing supplier receipts with OCR.',
+    category: 'Healthcare / Full-Stack Web App',
+    categories: ['Healthcare', 'Full-Stack Development'],
+    stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'Prisma', 'PostgreSQL', 'Tesseract OCR'],
+    repo: 'https://github.com/Lastbenchphantom/pharmacy_project',
     live: 'https://apollopharmacy.vercel.app/',
-    year: null,
-    role: null,
+    year: '2026',
+    role: 'Solo developer',
     featured: true,
     image: '/projects/apollo.jpg',
     imageAlt:
       'Homepage of the Apollo Pharmacy website, showing a pharmacy storefront and the Apollo Pharmacy name.',
+    features: [
+      'Express API with Prisma on PostgreSQL',
+      'Admin login and stock adjustments tracked as batches and transactions',
+      'Supplier receipt import: upload, OCR with Tesseract, review, confirm',
+    ],
   },
   {
     slug: 'jaskm-madrasa',
@@ -104,11 +106,11 @@ export const projects = [
       'JASKM is an educational institution website for Jamea Ahmadia Sunnia Kamil Madrasah. The live site presents the madrasah, its campus, and public information for visitors.',
     category: 'Institutional / Educational Website',
     categories: ['Educational Websites'],
-    stack: [],
-    repo: null,
+    stack: ['React', 'Vite', 'Tailwind CSS'],
+    repo: 'https://github.com/Lastbenchphantom/jaskm_madrasa_website',
     live: 'https://jaskm-madrasa-website.vercel.app/',
-    year: null,
-    role: null,
+    year: '2026',
+    role: 'Solo developer (unpaid)',
     featured: true,
     image: '/projects/jaskm.jpg',
     imageAlt:
@@ -238,7 +240,7 @@ export function getProject(slug) {
 export const academics = {
   degree: 'B.Sc. in Computer Science & Engineering',
   institution: 'International Islamic University Chittagong (IIUC)',
-  status: 'Undergraduate student',
+  status: 'Undergraduate student, graduating 2027',
   summary:
     'Studying CSE with a bias toward software engineering, databases, and systems. Outside lectures I practice by shipping UI, solving DSA problems, and learning how maintainable applications are built.',
   coursework: [
@@ -262,8 +264,8 @@ export const academics = {
   milestones: [
     {
       label: 'Now',
-      title: 'Shipping web projects',
-      detail: 'Websites and interfaces built with the tools I use in public projects.',
+      title: 'Building full-stack projects',
+      detail: 'Apollo Pharmacy (Express, Prisma, PostgreSQL) and Urban American Development (Supabase) are public on GitHub.',
     },
     {
       label: 'Study',

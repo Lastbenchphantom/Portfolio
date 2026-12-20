@@ -30,7 +30,7 @@ export default function About() {
             <p>
               I&apos;m MD Zakaria, a developer focused on creating modern, responsive, and functional
               digital experiences. My work spans frontend development, full-stack web applications,
-              business websites, and AI-powered solutions.
+              and business websites.
             </p>
             <p>
               I enjoy transforming ideas into practical digital products with modern technologies. I
@@ -38,8 +38,8 @@ export default function About() {
               functionality.
             </p>
             <p>
-              Beyond traditional web development, I&apos;m interested in AI integrations, context-aware
-              AI solutions, and workflow automation.
+              Recent work includes a stock-management system for my father&apos;s pharmacy and a
+              Supabase-backed website for a real estate company.
             </p>
           </div>
         </div>

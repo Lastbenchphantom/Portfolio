@@ -32,7 +32,7 @@ export default function Contact() {
     <main className="page-enter mx-auto min-h-screen max-w-6xl px-6 py-12">
       <Seo
         title="Contact"
-        description={`Contact ${profile.name} about a website, a web application, or an AI-powered digital solution.`}
+        description={`Contact ${profile.name} about a website or a web application.`}
         path="/contact"
       />
 
@@ -44,7 +44,7 @@ export default function Contact() {
           Let&apos;s talk about a project
         </h1>
         <p className="text-pretty text-lg leading-relaxed text-stone-400">
-          If you need a website, a web application, or an AI-powered digital solution, send a
+          If you need a website or a web application, send a
           message. I&apos;ll reply by email.
         </p>
       </header>

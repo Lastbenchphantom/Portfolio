@@ -7,20 +7,16 @@ const marks = {
   CSS3: 'C3',
   'Tailwind CSS': 'Tw',
   Vite: 'Vi',
-  'Next.js': 'Nx',
+  Express: 'Ex',
+  Prisma: 'Pr',
+  'C++': 'C+',
   'Node.js': 'No',
   'REST APIs': 'API',
   PostgreSQL: 'Pg',
   Supabase: 'Sb',
-  Flutter: 'Fl',
-  'AI Integrations': 'AI',
-  'Context-Based AI': 'Ctx',
-  n8n: 'n8',
   Git: 'Gt',
   GitHub: 'Gh',
   Vercel: 'Vc',
-  Netlify: 'Nt',
-  Linux: 'Lx',
 };
 
 function Mark({ name }) {
