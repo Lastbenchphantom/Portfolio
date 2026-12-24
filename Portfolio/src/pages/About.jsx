@@ -1,120 +1,86 @@
 import { Link } from 'react-router-dom';
-import { profile } from '../data/content';
+import { academics, profile } from '../data/content';
 import SocialLinks from '../components/SocialLinks';
 import Skills from '../components/Skills';
+import Photo from '../components/Photo';
 import Seo from '../components/Seo';
 
 export default function About() {
   return (
-    <main className="page-enter mx-auto min-h-screen max-w-6xl px-6 py-12">
-      <Seo
-        title="About"
-        description={profile.bio}
-        path="/about"
-      />
+    <main className="container-page py-12 md:py-20">
+      <Seo title="About" description={profile.bio} path="/about" />
 
-      <header className="mb-16 max-w-3xl">
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber/80">
-          About
-        </p>
-        <h1 className="mb-6 font-display text-4xl tracking-tight text-vintage-cream md:text-5xl">
-          {profile.name}
-        </h1>
-        <p className="text-sm text-stone-500 md:text-base">{profile.title}</p>
-      </header>
-
-      <section className="mb-20 grid grid-cols-1 gap-12 md:grid-cols-12">
-        <div className="md:col-span-7">
-          <h2 className="mb-4 font-display text-2xl text-vintage-cream">How I work</h2>
-          <div className="space-y-4 text-base leading-relaxed text-stone-400 md:text-lg">
+      <div className="mb-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="lg:col-span-7">
+          <h1 className="mb-8 text-h1">About me</h1>
+          <div className="max-w-xl space-y-5 text-lead text-ink-2">
             <p>
-              I&apos;m MD Zakaria, a developer focused on creating modern, responsive, and functional
-              digital experiences. My work spans frontend development, full-stack web applications,
-              and business websites.
-            </p>
-            <p>
-              I enjoy transforming ideas into practical digital products with modern technologies. I
-              focus on clean interfaces, responsive layouts, maintainable code, and meaningful
-              functionality.
+              I&apos;m Zakaria, a full-stack developer based in Chittagong. I build responsive websites and
+              web applications, and the backends behind them: APIs, databases, and admin tools.
             </p>
             <p>
               Recent work includes a stock-management system for my father&apos;s pharmacy and a
-              Supabase-backed website for a real estate company.
+              Supabase-backed website for a real estate company. I care about clean interfaces,
+              responsive layouts, and code that is easy to maintain.
             </p>
           </div>
+
+          <div className="mt-10 grid max-w-xl grid-cols-1 gap-8 sm:grid-cols-2">
+            <section aria-labelledby="focus-heading">
+              <h2 id="focus-heading" className="mb-3 border-t-2 border-ink pt-4 text-base font-semibold">
+                What I focus on
+              </h2>
+              <ul className="space-y-2 text-ink-2">
+                {profile.focus.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </section>
+            <section aria-labelledby="details-heading">
+              <h2 id="details-heading" className="mb-3 border-t-2 border-ink pt-4 text-base font-semibold">
+                Details
+              </h2>
+              <dl className="space-y-3">
+                <div>
+                  <dt className="text-sm text-ink-3">Based in</dt>
+                  <dd>{profile.location}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-ink-3">Studying</dt>
+                  <dd>
+                    {academics.degree}, {profile.university}
+                  </dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-ink-3">Status</dt>
+                  <dd>{academics.status}</dd>
+                </div>
+                <div>
+                  <dt className="text-sm text-ink-3">Email</dt>
+                  <dd>
+                    <a href={`mailto:${profile.email}`} className="link inline-flex min-h-11 items-center break-all">{profile.email}</a>
+                  </dd>
+                </div>
+              </dl>
+            </section>
+          </div>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link to="/projects" className="btn btn-primary">See my work</Link>
+            <Link to="/contact" className="btn btn-secondary">Contact me</Link>
+            <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="link inline-flex min-h-11 items-center px-1 font-medium">
+              Résumé (PDF)
+            </a>
+          </div>
+          <SocialLinks labeled className="mt-4 text-ink-2" />
         </div>
 
-        <aside className="space-y-6 md:col-span-5">
-          <div className="rounded-2xl border border-vintage-border p-6">
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-vintage-amber/80">
-              Focus
-            </h2>
-            <ul className="space-y-3">
-              {profile.focus.map((item) => (
-                <li key={item} className="border-b border-vintage-border/70 pb-3 text-stone-300 last:border-0 last:pb-0">
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-vintage-border p-6">
-            <h2 className="mb-4 font-mono text-xs uppercase tracking-[0.16em] text-vintage-amber/80">
-              Details
-            </h2>
-            <dl className="space-y-4 text-sm">
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Based in</dt>
-                <dd className="mt-1 text-vintage-cream">{profile.location}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Studying</dt>
-                <dd className="mt-1 text-vintage-cream">{profile.university}</dd>
-              </div>
-              <div>
-                <dt className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">Email</dt>
-                <dd className="mt-1">
-                  <a
-                    href={`mailto:${profile.email}`}
-                    className="break-all text-vintage-amber hover:text-amber-300"
-                  >
-                    {profile.email}
-                  </a>
-                </dd>
-              </div>
-            </dl>
-            <div className="mt-5">
-              <SocialLinks labeled />
-            </div>
-          </div>
-        </aside>
-      </section>
-
-      <div className="mb-16">
-        <Skills />
+        <div className="lg:col-span-5">
+          <Photo className="mx-auto max-w-sm lg:max-w-none" />
+        </div>
       </div>
 
-      <section className="flex flex-wrap gap-3 border-t border-vintage-border pt-10">
-        <Link
-          to="/projects"
-          className="inline-flex min-h-11 items-center rounded-lg bg-vintage-amber px-5 py-3 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-400"
-        >
-          View Projects
-        </Link>
-        <Link
-          to="/contact"
-          className="inline-flex min-h-11 items-center rounded-lg border border-stone-700 px-5 py-3 text-sm font-medium text-vintage-cream transition-colors hover:border-stone-500"
-        >
-          Contact Me
-        </Link>
-        <a
-          href={profile.resume}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex min-h-11 items-center rounded-lg border border-stone-700 px-5 py-3 text-sm font-medium text-vintage-cream transition-colors hover:border-stone-500"
-        >
-          Resume
-        </a>
-      </section>
+      <Skills />
     </main>
   );
 }

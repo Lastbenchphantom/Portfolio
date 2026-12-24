@@ -8,12 +8,13 @@ import Projects from './pages/Projects';
 import ProjectDetail from './pages/ProjectDetail';
 import Academics from './pages/Academics';
 import Contact from './pages/Contact';
+import NotFound from './pages/NotFound';
 
 export default function App() {
   return (
     <Router>
       <ScrollToTop />
-      <div className="min-h-screen flex flex-col bg-page">
+      <div className="flex min-h-screen flex-col">
         <Navbar />
         <div id="main" tabIndex={-1} className="flex-1 outline-none">
           <Routes>
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/projects/:slug" element={<ProjectDetail />} />
             <Route path="/academics" element={<Academics />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="*" element={<NotFound />} />
           </Routes>
         </div>
         <Footer />

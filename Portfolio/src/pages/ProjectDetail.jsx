@@ -8,13 +8,11 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <main className="page-enter mx-auto min-h-screen max-w-6xl px-6 py-12">
+      <main className="container-page py-20">
         <Seo title="Project not found" path={`/projects/${slug}`} />
-        <h1 className="mb-4 font-display text-4xl text-vintage-cream">Project not found</h1>
-        <p className="mb-8 text-stone-400">That project is not in this portfolio.</p>
-        <Link to="/projects" className="text-vintage-amber transition-colors hover:text-amber-400">
-          Back to projects
-        </Link>
+        <h1 className="mb-4 text-h1">Project not found</h1>
+        <p className="mb-8 text-ink-2">There is no project at this address. It may have been renamed or removed.</p>
+        <Link to="/projects" className="btn btn-primary">Back to all projects</Link>
       </main>
     );
   }
@@ -22,65 +20,49 @@ export default function ProjectDetail() {
   const index = projects.findIndex((item) => item.slug === project.slug);
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
+  const facts = [
+    ['Role', project.role],
+    ['Year', project.year],
+    ['Type', project.category],
+  ].filter(([, value]) => value);
 
   return (
-    <main className="page-enter mx-auto min-h-screen max-w-6xl px-6 py-12">
+    <main className="container-page py-10 md:py-16">
       <Seo title={project.title} description={project.blurb} path={`/projects/${project.slug}`} />
 
-      <Link
-        to="/projects"
-        className="mb-10 inline-flex items-center text-sm text-stone-500 transition-colors hover:text-vintage-amber"
-      >
-        All projects
+      <Link to="/projects" className="link mb-8 inline-flex min-h-11 items-center font-medium">
+        Back to all projects
       </Link>
 
       <header className="mb-10 max-w-3xl">
-        <p className="mb-4 font-mono text-xs uppercase tracking-[0.2em] text-vintage-amber/80">
-          {[project.category, project.year, project.role].filter(Boolean).join(' · ')}
-        </p>
-        <h1 className="mb-6 text-balance font-display text-4xl tracking-tight text-vintage-cream md:text-5xl">
-          {project.title}
-        </h1>
-        <p className="mb-8 text-pretty text-lg leading-relaxed text-stone-400 md:text-xl">{project.blurb}</p>
+        <h1 className="mb-5 text-h1">{project.title}</h1>
+        <p className="mb-8 text-lead text-ink-2">{project.blurb}</p>
         <div className="flex flex-wrap gap-3">
           {project.live && (
             <a
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              aria-label={`Live demo of ${project.title}`}
-              className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-vintage-amber px-5 py-3 text-sm font-semibold text-stone-950 transition-colors hover:bg-amber-400"
+              aria-label={`Live site: ${project.title} (opens in a new tab)`}
+              className="btn btn-primary"
             >
-              Live demo
-              <span aria-hidden="true">↗</span>
+              Live site
             </a>
           )}
-          {project.repo ? (
-            <a
-              href={project.repo}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Source code for ${project.title}`}
-              className="inline-flex min-h-11 items-center rounded-lg border border-stone-700 px-5 py-3 text-sm font-medium text-vintage-cream transition-colors hover:border-vintage-amber/50 hover:text-vintage-amber"
-            >
-              Source code
-            </a>
-          ) : (
-            <a
-              href={profile.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`${profile.name} on GitHub`}
-              className="inline-flex min-h-11 items-center rounded-lg border border-stone-700 px-5 py-3 text-sm font-medium text-vintage-cream transition-colors hover:border-vintage-amber/50 hover:text-vintage-amber"
-            >
-              GitHub profile
-            </a>
-          )}
+          <a
+            href={project.repo || profile.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${project.repo ? 'Source code' : 'GitHub profile'}: ${project.title} (opens in a new tab)`}
+            className="btn btn-secondary"
+          >
+            {project.repo ? 'Source code' : 'GitHub profile'}
+          </a>
         </div>
       </header>
 
-      <figure className="mb-14 overflow-hidden rounded-2xl border border-vintage-border bg-[#141210]">
-        {project.image ? (
+      {project.image && (
+        <figure className="mb-12 overflow-hidden rounded-xl border border-line bg-surface">
           <img
             src={project.image}
             alt={project.imageAlt}
@@ -89,77 +71,59 @@ export default function ProjectDetail() {
             decoding="async"
             className="aspect-[16/10] w-full object-cover object-top"
           />
-        ) : (
-          <div className="flex aspect-[16/10] flex-col justify-end p-6 sm:p-10">
-            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-vintage-amber/80">
-              {project.category}
-            </p>
-            <p className="mt-3 max-w-xl font-display text-3xl text-vintage-cream md:text-4xl">
-              {project.title}
-            </p>
-          </div>
-        )}
-      </figure>
+        </figure>
+      )}
 
-      <div className="mb-20 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-        <div className="space-y-12 lg:col-span-7">
-          <section>
-            <h2 className="mb-4 font-display text-2xl text-vintage-cream">Overview</h2>
-            <p className="text-pretty text-lg leading-relaxed text-stone-400">{project.overview}</p>
+      <div className="mb-16 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="space-y-10 lg:col-span-7">
+          <section aria-labelledby="overview-heading">
+            <h2 id="overview-heading" className="mb-3 text-h3">Overview</h2>
+            <p className="text-lead text-ink-2">{project.overview}</p>
           </section>
-          {project.stack?.length > 0 && (
-            <section>
-              <h2 className="mb-4 font-display text-2xl text-vintage-cream">Technologies</h2>
-              <ul className="flex flex-wrap gap-2">
-                {project.stack.map((item) => (
-                  <li
-                    key={item}
-                    className="rounded-full border border-vintage-border px-3 py-1 font-mono text-xs tracking-wide text-stone-400"
-                  >
-                    {item}
-                  </li>
+          {project.features?.length > 0 && (
+            <section aria-labelledby="includes-heading">
+              <h2 id="includes-heading" className="mb-3 text-h3">What it includes</h2>
+              <ul className="list-disc space-y-2 pl-5 text-ink-2 marker:text-teal">
+                {project.features.map((item) => (
+                  <li key={item}>{item}</li>
                 ))}
               </ul>
             </section>
           )}
         </div>
 
-        {project.features?.length > 0 && (
-          <aside className="lg:col-span-5">
-            <div className="rounded-2xl border border-vintage-border bg-vintage-card/40 p-6 md:p-8 lg:sticky lg:top-24">
-              <h2 className="mb-5 font-mono text-xs uppercase tracking-widest text-vintage-amber/80">
-                Notes
-              </h2>
-              <ul className="space-y-4">
-                {project.features.map((item) => (
-                  <li key={item} className="leading-relaxed text-stone-300">
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </aside>
-        )}
+        <aside className="lg:col-span-5" aria-label="Project facts">
+          <dl className="space-y-5 border-t-2 border-ink pt-5">
+            {facts.map(([label, value]) => (
+              <div key={label}>
+                <dt className="text-sm text-ink-3">{label}</dt>
+                <dd className="font-medium">{value}</dd>
+              </div>
+            ))}
+            {project.stack?.length > 0 && (
+              <div>
+                <dt className="mb-2 text-sm text-ink-3">Built with</dt>
+                <dd>
+                  <ul className="flex flex-wrap gap-2">
+                    {project.stack.map((item) => (
+                      <li key={item} className="chip">{item}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </aside>
       </div>
 
-      <nav className="grid grid-cols-1 gap-4 border-t border-vintage-border pt-10 sm:grid-cols-2" aria-label="More projects">
-        <Link
-          to={`/projects/${prev.slug}`}
-          className="group rounded-2xl border border-vintage-border p-5 transition-colors hover:border-vintage-amber/40"
-        >
-          <p className="mb-2 font-mono text-xs uppercase tracking-widest text-zinc-500">Previous</p>
-          <p className="font-display text-xl text-vintage-cream transition-colors group-hover:text-vintage-amber">
-            {prev.title}
-          </p>
+      <nav className="grid grid-cols-1 gap-4 border-t border-line pt-8 sm:grid-cols-2" aria-label="More projects">
+        <Link to={`/projects/${prev.slug}`} className="group block py-2">
+          <span className="text-sm text-ink-3">Previous project</span>
+          <span className="mt-1 block font-display text-h3 group-hover:underline">{prev.title}</span>
         </Link>
-        <Link
-          to={`/projects/${next.slug}`}
-          className="group rounded-2xl border border-vintage-border p-5 transition-colors hover:border-vintage-amber/40 sm:text-right"
-        >
-          <p className="mb-2 font-mono text-xs uppercase tracking-widest text-zinc-500">Next</p>
-          <p className="font-display text-xl text-vintage-cream transition-colors group-hover:text-vintage-amber">
-            {next.title}
-          </p>
+        <Link to={`/projects/${next.slug}`} className="group block py-2 sm:text-right">
+          <span className="text-sm text-ink-3">Next project</span>
+          <span className="mt-1 block font-display text-h3 group-hover:underline">{next.title}</span>
         </Link>
       </nav>
     </main>

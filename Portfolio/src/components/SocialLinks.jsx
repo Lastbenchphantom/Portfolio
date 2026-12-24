@@ -40,7 +40,7 @@ export default function SocialLinks({ className = '', iconClassName = 'h-5 w-5',
           target="_blank"
           rel="noopener noreferrer"
           aria-label={label}
-          className="inline-flex min-h-11 items-center gap-2 rounded-md text-sm text-stone-400 transition-colors duration-300 hover:text-vintage-amber"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-md text-base text-current underline-offset-4 transition-colors hover:underline"
         >
           <Icon className={iconClassName} />
           {labeled && <span>{label}</span>}
